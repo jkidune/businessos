@@ -4,6 +4,7 @@ import { useAuthStore } from '@/store/authStore'
 import { supabase } from '@/lib/supabase'
 
 import LoginPage     from '@/pages/LoginPage'
+import SignupPage    from '@/pages/SignupPage'
 import DashboardPage from '@/pages/DashboardPage'
 import InventoryPage from '@/pages/InventoryPage'
 import PurchasesPage from '@/pages/PurchasesPage'
@@ -23,12 +24,13 @@ export default function App() {
       else setUser(null)
     })
     return () => subscription.unsubscribe()
-  }, [])
+  }, [refreshSession, setUser])
 
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/login" element={<LoginPage />} />
+        <Route path="/login"  element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
             <Route path="/"          element={<Navigate to="/dashboard" replace />} />
